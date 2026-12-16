@@ -1,0 +1,16 @@
+# ==========================================================
+# AJ Shopping Store - Apache Web Server Security Rules
+# ==========================================================
+
+# Prevent direct access to .env and sensitive environment files
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+# Prevent directory indexing
+Options -Indexes
+
+# Protect logs and config files
+<FilesMatch "\.(log|sql|ini|bak)$">
+    Require all denied
+</FilesMatch>
